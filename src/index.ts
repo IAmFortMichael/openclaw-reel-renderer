@@ -1,5 +1,7 @@
 import express from "express";
 import { renderReelHandler } from "./render-reel.js";
+import { processReelAutomationHandler } from "./automation-worker.js";
+import { processReelRunItemHandler } from "./run-worker.js";
 import { getRenderRuntimeState, getBundleLocation, isBrokenPipeError } from "./runtime.js";
 
 function installProcessGuards() {
@@ -52,6 +54,8 @@ app.get("/health", (_req, res) => {
 });
 
 app.post("/render-reel", renderReelHandler);
+app.post("/process-reel-automation", processReelAutomationHandler);
+app.post("/process-reel-run-item", processReelRunItemHandler);
 
 const port = Number.parseInt(process.env.PORT || "3000", 10) || 3000;
 app.listen(port, () => {

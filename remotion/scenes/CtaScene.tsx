@@ -24,6 +24,8 @@ export const CtaScene: React.FC<CtaSceneProps> = ({ text }) => {
           opacity: fadeIn,
           textAlign: "center",
           padding: "0 40px",
+          width: "100%",
+          boxSizing: "border-box",
         }}
       >
         <div
@@ -36,6 +38,10 @@ export const CtaScene: React.FC<CtaSceneProps> = ({ text }) => {
             letterSpacing: 2,
             textTransform: "uppercase",
             textShadow: "0 2px 8px rgba(0, 0, 0, 0.6)",
+            wordBreak: "break-word",
+            overflowWrap: "break-word",
+            maxWidth: "100%",
+            boxSizing: "border-box",
           }}
         >
           {text}

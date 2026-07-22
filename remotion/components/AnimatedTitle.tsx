@@ -45,6 +45,10 @@ export const AnimatedTitle: React.FC<AnimatedTitleProps> = ({
         textShadow: "0 2px 8px rgba(0, 0, 0, 0.6)",
         lineHeight: 1.2,
         padding: "0 40px",
+        wordBreak: "break-word",
+        overflowWrap: "break-word",
+        maxWidth: "100%",
+        boxSizing: "border-box",
       }}
     >
       {text}

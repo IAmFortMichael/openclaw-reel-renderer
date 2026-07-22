@@ -52,6 +52,7 @@ export const StepScene: React.FC<StepSceneProps> = ({
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
+          width: "100%",
         }}
       >
         <AnimatedTitle

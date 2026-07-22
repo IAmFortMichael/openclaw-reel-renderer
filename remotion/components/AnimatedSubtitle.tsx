@@ -40,6 +40,10 @@ export const AnimatedSubtitle: React.FC<AnimatedSubtitleProps> = ({
         marginTop: 12,
         padding: "0 50px",
         textShadow: "0 1px 4px rgba(0, 0, 0, 0.5)",
+        wordBreak: "break-word",
+        overflowWrap: "break-word",
+        maxWidth: "100%",
+        boxSizing: "border-box",
       }}
     >
       {text}

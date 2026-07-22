@@ -1,4 +1,4 @@
-import { AbsoluteFill, OffthreadVideo, Sequence, staticFile, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, staticFile, useVideoConfig, Video } from "remotion";
 
 interface BackgroundVideoProps {
   src?: string;
@@ -13,7 +13,7 @@ export const BackgroundVideo: React.FC<BackgroundVideoProps> = ({ src, src2, cut
   if (!src2) {
     return (
       <AbsoluteFill>
-        <OffthreadVideo
+        <Video
           muted
           src={resolvedSrc}
           playbackRate={15 / 16}
@@ -34,7 +34,7 @@ export const BackgroundVideo: React.FC<BackgroundVideoProps> = ({ src, src2, cut
   return (
     <AbsoluteFill>
       <Sequence from={0} durationInFrames={cutFrame}>
-        <OffthreadVideo
+        <Video
           muted
           src={resolvedSrc}
           style={{
@@ -45,7 +45,7 @@ export const BackgroundVideo: React.FC<BackgroundVideoProps> = ({ src, src2, cut
         />
       </Sequence>
       <Sequence from={cutFrame} durationInFrames={clip2Duration}>
-        <OffthreadVideo
+        <Video
           muted
           src={resolvedSrc2}
           style={{

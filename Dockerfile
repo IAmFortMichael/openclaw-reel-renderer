@@ -1,4 +1,4 @@
-FROM node:20-slim AS builder
+FROM node:22-slim AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -7,7 +7,7 @@ COPY remotion/ ./remotion/
 COPY tsconfig.json ./
 RUN npm run build
 
-FROM node:20-slim
+FROM node:22-slim
 RUN apt-get update && apt-get install -y \
   chromium \
   fonts-liberation \
